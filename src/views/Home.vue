@@ -123,6 +123,36 @@
                 @reset="listResetCoursewareFilters"
               />
 
+              <div
+                data-shop-home-play-banner
+                class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/85 via-white to-amber-50/75 px-4 py-3 dark:border-emerald-800/60 dark:from-emerald-950/35 dark:via-zinc-900 dark:to-amber-950/25"
+              >
+                <div class="min-w-0 text-xs sm:text-sm">
+                  <span class="font-bold text-emerald-800 dark:text-emerald-200">{{ t('home.playBannerTitle') }}</span>
+                  <span class="ml-1.5 theme-text-secondary">{{ t('home.playBannerDesc') }}</span>
+                </div>
+                <div class="shrink-0 flex flex-wrap items-center gap-2">
+                  <a
+                    :href="PLAY_TEACHER_PRINT_FROM_HOME_URL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-amber-500/45 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-500 hover:text-white dark:border-amber-600/60 dark:bg-amber-950/50 dark:text-amber-200"
+                  >
+                    <span>{{ t('home.playBannerPrintCta') }}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    :href="PLAY_HOME_FROM_SHOP_URL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-emerald-600/35 bg-white px-3 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:border-emerald-700/60 dark:bg-zinc-800 dark:text-emerald-300"
+                  >
+                    <span>{{ t('home.playBannerPlayCta') }}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
               <!-- Loading Skeleton -->
               <div v-if="listLoading" class="space-y-6">
                 <div v-for="i in 3" :key="i">
@@ -408,6 +438,10 @@ import { useLocalized } from '../composables/useProduct'
 import { useBannerCarousel } from '../composables/useBannerCarousel'
 import { useProductList } from '../composables/useProductList'
 import { useProductListGroups } from '../composables/useProductListGroups'
+import {
+  PLAY_HOME_FROM_SHOP_URL,
+  PLAY_TEACHER_PRINT_FROM_HOME_URL,
+} from '../utils/courseware'
 import { usePageSeo } from '../composables/usePageSeo'
 import { useAppStore } from '../stores/app'
 import {

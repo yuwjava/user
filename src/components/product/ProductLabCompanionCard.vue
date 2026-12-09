@@ -33,6 +33,17 @@
           <span>🔬 {{ lesson.title }}</span>
           <span aria-hidden="true">→</span>
         </a>
+        <a
+          v-if="companionPlayHref"
+          :href="companionPlayHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-product-play-link
+          class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-50/90 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-800 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-600 hover:bg-amber-500 hover:text-white dark:border-amber-600/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-700"
+        >
+          <span>🎮 {{ t('productDetail.labCardPlayCta') }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </template>
 
@@ -46,15 +57,27 @@
             {{ t('productDetail.labGeneralDesc') }}
           </p>
         </div>
-        <a
-          href="https://beikevip.site/lab/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-600/35 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:border-emerald-700/60 dark:bg-zinc-800 dark:text-emerald-300 dark:hover:bg-emerald-700"
-        >
-          <span>{{ t('productDetail.labGeneralCta') }}</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <div class="shrink-0 flex flex-wrap items-center gap-2">
+          <a
+            href="https://beikevip.site/lab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-600/35 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:border-emerald-700/60 dark:bg-zinc-800 dark:text-emerald-300 dark:hover:bg-emerald-700"
+          >
+            <span>{{ t('productDetail.labGeneralCta') }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            :href="PLAY_PRODUCT_FROM_SHOP_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-product-play-link
+            class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-50/90 px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-800 transition-colors hover:bg-amber-500 hover:text-white dark:border-amber-600/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-700"
+          >
+            <span>{{ t('productDetail.labCardPlayCta') }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </template>
   </section>
@@ -64,7 +87,11 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { PublicCategory } from '../../utils/category'
-import { getCompanionLabInfo, isScienceCoursewareCategory } from '../../utils/courseware'
+import {
+  getCompanionLabInfo,
+  isScienceCoursewareCategory,
+  PLAY_PRODUCT_FROM_SHOP_URL,
+} from '../../utils/courseware'
 
 const props = withDefaults(defineProps<{
   slug?: string
@@ -79,6 +106,10 @@ const props = withDefaults(defineProps<{
 const { t } = useI18n()
 
 const companionInfo = computed(() => getCompanionLabInfo(props.slug))
+const companionPlayHref = computed(() => {
+  const firstWithPlay = companionInfo.value?.lessons.find((l) => Boolean(l.playUrl))
+  return firstWithPlay?.playUrl || PLAY_PRODUCT_FROM_SHOP_URL
+})
 const isScienceCategory = computed(() =>
   isScienceCoursewareCategory(props.category, props.categoryName),
 )

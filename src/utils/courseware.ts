@@ -7,12 +7,18 @@ export interface CompanionLabLesson {
   id: string
   title: string
   url: string
+  playUrl?: string
 }
 
 export interface CompanionLabInfo {
   unitLabel: string
   lessons: CompanionLabLesson[]
 }
+
+export const PLAY_HOME_FROM_SHOP_URL = 'https://beikevip.site/play/?from=shop_home'
+export const PLAY_PRODUCT_FROM_SHOP_URL = 'https://beikevip.site/play/?from=shop_product'
+export const PLAY_TEACHER_PRINT_FROM_ORDER_URL = 'https://beikevip.site/play/print?mode=teacher&from=shop_order'
+export const PLAY_TEACHER_PRINT_FROM_HOME_URL = 'https://beikevip.site/play/print?mode=teacher&from=shop_home'
 
 export interface BundleSavingsInfo {
   lessonCount: number
@@ -65,25 +71,36 @@ const SCIENCE_CATEGORY_SLUGS = new Set([
 ])
 
 const COMPANION_LAB_MAP: Record<string, CompanionLabInfo> = {
+  jkbxklsdsdyjlsj: {
+    unitLabel: '教科版六上《地球的运动》',
+    lessons: [
+      {
+        id: 'shadow-seasons',
+        title: '影长的四季变化',
+        url: `${LAB_BASE_URL}/lab/jk/6up/earth/shadow-seasons/`,
+        playUrl: `${LAB_BASE_URL}/play/lesson/shadow-seasons?from=shop_product`,
+      },
+    ],
+  },
   jkbxkwsdsdyydhl: {
     unitLabel: '教科版五上《运动和力》',
     lessons: [
-      { id: 'gravity-car', title: '用重力驱动小车', url: `${LAB_BASE_URL}/lab/jk/5up/gravity/car/` },
-      { id: 'elastic-car', title: '用弹力驱动小车', url: `${LAB_BASE_URL}/lab/jk/5up/elastic/car/` },
-      { id: 'measure-force', title: '测量力的大小', url: `${LAB_BASE_URL}/lab/jk/5up/force/measure/` },
-      { id: 'friction-comparison', title: '摩擦力的比较', url: `${LAB_BASE_URL}/lab/jk/5up/friction/compare/` },
+      { id: 'gravity-car', title: '用重力驱动小车', url: `${LAB_BASE_URL}/lab/jk/5up/gravity/car/`, playUrl: `${LAB_BASE_URL}/play/lesson/gravity-car?from=shop_product` },
+      { id: 'elastic-car', title: '用弹力驱动小车', url: `${LAB_BASE_URL}/lab/jk/5up/elastic/car/`, playUrl: `${LAB_BASE_URL}/play/lesson/elastic-car?from=shop_product` },
+      { id: 'measure-force', title: '测量力的大小', url: `${LAB_BASE_URL}/lab/jk/5up/force/measure/`, playUrl: `${LAB_BASE_URL}/play/lesson/measure-force?from=shop_product` },
+      { id: 'friction-comparison', title: '摩擦力的比较', url: `${LAB_BASE_URL}/lab/jk/5up/friction/compare/`, playUrl: `${LAB_BASE_URL}/play/lesson/friction-comparison?from=shop_product` },
     ],
   },
   jkbxksskq: {
     unitLabel: '教科版四上《空气》',
     lessons: [
-      { id: 'air-compression', title: '空气占据的空间会改变吗', url: `${LAB_BASE_URL}/lab/jk/4up/air/compression/` },
+      { id: 'air-compression', title: '空气占据的空间会改变吗', url: `${LAB_BASE_URL}/lab/jk/4up/air/compression/`, playUrl: `${LAB_BASE_URL}/play/lesson/air-compression?from=shop_product` },
     ],
   },
   jkbxkssdedys: {
     unitLabel: '教科版三上《水》',
     lessons: [
-      { id: 'water-dissolve', title: '水能溶解多少物质', url: `${LAB_BASE_URL}/lab/jk/3up/water/dissolve/` },
+      { id: 'water-dissolve', title: '水能溶解多少物质', url: `${LAB_BASE_URL}/lab/jk/3up/water/dissolve/`, playUrl: `${LAB_BASE_URL}/play/lesson/water-dissolve?from=shop_product` },
     ],
   },
   jkbxkysdedywmzi: {

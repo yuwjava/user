@@ -56,6 +56,17 @@
             <span>{{ t('orderDetail.giftCardLabLink') }}</span>
             <span aria-hidden="true">→</span>
           </a>
+
+          <a
+            :href="PLAY_TEACHER_PRINT_FROM_ORDER_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-post-purchase-play-print
+            class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-50/90 px-4 py-2 text-sm font-semibold text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/50"
+          >
+            <span>{{ t('orderDetail.giftCardPlayPrintLink') }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -67,6 +78,7 @@ import { computed, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '../../stores/app'
 import { copyText } from '../../utils/clipboard'
+import { PLAY_TEACHER_PRINT_FROM_ORDER_URL } from '../../utils/courseware'
 import { getImageUrl } from '../../utils/image'
 
 const props = withDefaults(defineProps<{
